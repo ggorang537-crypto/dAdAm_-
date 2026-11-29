@@ -1,0 +1,283 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>싸이월드 미니 소개 카드</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
+  <style>
+    /* [색상 커스텀] 여기 3줄만 바꾸면 카드 분위기가 바로 바뀝니다 */
+    :root {
+      --shell: #a8cfe0;   /* 외곽 스킨 색 (핑크: #f4bfd2 / 모노: #c8ccd0) */
+      --accent: #4f8fb8;  /* 포인트 비비드 핑크색 */
+      --point: #ff6600;   /* 강조 흰색 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px;
+      font-family: 'Galmuri9', 'Dotum', '돋움', sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #333;
+      background-color: #eceff2;
+      background-image:
+        linear-gradient(to right, rgba(160, 175, 190, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 175, 190, 0.25) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* 외곽 케이스 -> 흰색 점선 -> 내부 2단 카드 */
+    .cy-card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--shell);
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 14px;
+      padding: 11px;
+      box-shadow: 0 6px 18px rgba(45, 70, 90, 0.14);
+    }
+    .cy-dashed {
+      border: 1.5px dashed #fff;
+      border-radius: 10px;
+      padding: 7px;
+    }
+    .cy-inner {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      background: #eef2f5;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    /* 중앙 바인더 스프링 링 2개 */
+    .cy-rings { position: absolute; left: calc(34% - 1px); top: 0; bottom: 0; width: 22px; pointer-events: none; z-index: 5; }
+    .cy-ring {
+      position: absolute; left: 0; width: 22px; height: 8px; border-radius: 99px;
+      background: linear-gradient(180deg, #fafafa 0%, #8f99a3 100%);
+      border: 1px solid #6b747d; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .cy-ring.top { top: 88px; }
+    .cy-ring.bottom { bottom: 88px; }
+
+    /* 좌/우 2단 레이아웃 */
+    .col-left { width: 34%; flex-shrink: 0; display: flex; flex-direction: column; }
+    .col-right { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+    .top-bar {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 4px;
+      font-size: 11px;
+      gap: 6px;
+    }
+    .page {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 좌측: 방문자, 프로필 사진, 기분, 자기소개, 닉네임 */
+    .counter { justify-content: center; color: #666; font-size: 10.5px; }
+    .counter .today { color: var(--point); font-weight: bold; }
+
+    .profile-box { border: 1px solid #d4d4d4; padding: 3px; border-radius: 4px; background: #fafafa; }
+    .profile-box img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+
+    .mood-badge {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f6f8fa; border: 1px solid #e0e4e8; border-radius: 4px;
+      padding: 4px 7px; font-size: 11px;
+    }
+    .mood-badge b { color: var(--accent); font-size: 10px; }
+
+    .bio { font-size: 11.5px; color: #444; white-space: pre-line; line-height: 1.55; }
+
+    .owner { border-top: 1px dashed #d4d4d4; padding-top: 8px; font-size: 11.5px; }
+    .owner strong { color: var(--accent); font-size: 12.5px; }
+    .owner span { display: block; font-size: 10.5px; color: #888; margin-top: 1px; }
+
+    /* 우측: 제목, 미니 BGM 바, 프로필 표, 태그, 한줄 메모 */
+    .hompy-title { font-size: 13px; font-weight: bold; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .bgm-btn {
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+      background: #fff; border: 1px solid #c8d2da; border-radius: 4px;
+      padding: 2px 7px; font-size: 10.5px; color: #444; cursor: pointer; font-family: inherit;
+    }
+    .bgm-btn:hover { border-color: var(--accent); }
+    .bgm-btn.playing { background: #eef7fc; border-color: var(--accent); color: var(--accent); }
+    .bgm-btn.playing .note { display: inline-block; animation: bounce 0.7s infinite alternate; }
+    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+
+    .sec-title {
+      font-size: 11.5px; font-weight: bold; color: var(--accent);
+      border-bottom: 1px solid #d4d4d4; padding-bottom: 3px; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sec-title small { font-weight: normal; font-size: 10px; color: #999; }
+
+    .info-grid { display: grid; grid-template-columns: 74px 1fr; row-gap: 6px; column-gap: 8px; font-size: 11.5px; }
+    .info-grid dt { color: var(--accent); font-weight: bold; border-right: 1px dashed #d8d8d8; padding-right: 6px; }
+    .info-grid dd { color: #333; word-break: keep-all; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      display: inline-block; text-decoration: none; color: #555; font-size: 10.5px;
+      background: #f5f7f9; border: 1px solid #d4d4d4; border-radius: 3px; padding: 1px 6px;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    .memo-box { background: #f8fafc; border: 1px solid #e2e6ea; border-radius: 5px; padding: 8px 10px; }
+    .memo-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #444; }
+    .memo-list li::before { content: "· "; color: var(--point); font-weight: bold; }
+    .memo-list span { color: var(--accent); font-weight: bold; margin-left: 3px; }
+
+    /* 모바일 세로 정렬 */
+    @media (max-width: 600px) {
+      .cy-inner { flex-direction: column; }
+      .col-left { width: 100%; }
+      .cy-rings { display: none; }
+      .profile-box img { max-height: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="cy-card">
+    <div class="cy-dashed">
+      <div class="cy-inner">
+
+        <!-- 중앙 바인더 링 장식 -->
+        <div class="cy-rings" aria-hidden="true">
+          <div class="cy-ring top"></div>
+          <div class="cy-ring bottom"></div>
+        </div>
+
+        <!-- ==================== 좌측 프로필 영역 ==================== -->
+        <aside class="col-left">
+          <!-- 방문자 수 -->
+          <div class="top-bar counter">
+            <span>TODAY <span class="today">128</span></span>
+            <span>|</span>
+            <span>TOTAL <strong>4092</strong></span>
+          </div>
+
+          <div class="page">
+            <!-- 프로필 사진 (src에 내 이미지 주소를 넣으세요) -->
+            <div class="profile-box">
+              <img
+                src="https://placehold.co/240x240/e6f2f8/4f8fb8?text=PROFILE"
+                alt="프로필 이미지"
+                onerror="this.src='https://placehold.co/240x240/eeeeee/777777?text=IMAGE'"
+              />
+            </div>
+
+            <!-- 오늘의 기분 -->
+            <div class="mood-badge">
+              <b>TODAY IS...</b>
+              <span>🌙 새벽 감성</span>
+            </div>
+
+            <!-- 자기소개 문구 (3줄 내외 추천) -->
+            <p class="bio">   오늘은... 나ㅂㅣ가 되고 싶ㄷㅏ...☆
+
+방문해 주셔서 감사해요♡</p>
+
+            <!-- 닉네임 / 아이디 -->
+            <div class="owner">
+              <strong>다담</strong>
+              <span>@dadam_2005</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ==================== 우측 정보 카드 영역 ==================== -->
+        <section class="col-right">
+          <!-- 미니홈피 제목 & 미니 BGM 바 -->
+          <div class="top-bar">
+            <h1 class="hompy-title">다담의 미니홈피 ♪</h1>
+            <button type="button" class="bgm-btn" id="bgmToggle" aria-pressed="false">
+              <span class="note">♫</span>
+              <span>BGM - 프리스타일 Y</span>
+              <span id="bgmIcon">▶</span>
+            </button>
+          </div>
+
+          <div class="page">
+            <!-- 프로필 정보 표 -->
+            <div>
+              <div class="sec-title">
+                <span>Profile</span>
+                <small>ABOUT ME</small>
+              </div>
+              <dl class="info-grid">
+                <dt>이름 / 별명</dt>
+                <dd>김도토리 (감성도토리)</dd>
+
+                <dt>키워드</dt>
+                <dd>#레트로 #새벽작업 #필름감성 #커피</dd>
+
+                <dt>취향 / 장르</dt>
+                <dd>2000년대 발라드, 픽셀아트, 일상 기록</dd>
+
+                <dt>한마디</dt>
+                <dd>오늘도 소소한 기록 남기는 중 *^^* 편하게 놀다 가세요!</dd>
+
+                <!-- 링크 / 태그 (href에 주소 입력) -->
+                <dt>링크</dt>
+                <dd class="tag-list">
+                  <a href="#blog" class="tag">블로그</a>
+                  <a href="#insta" class="tag">인스타</a>
+                  <a href="#mail" class="tag">이메일</a>
+                </dd>
+              </dl>
+            </div>
+
+            <!-- 일촌평 / 한줄 메모 -->
+            <div class="memo-box">
+              <div class="sec-title" style="margin-bottom: 5px;">
+                <span>What friends say</span>
+                <small>일촌평 · 한줄 메모</small>
+              </div>
+              <ul class="memo-list">
+                <li>들렀다 가요~ 오늘도 좋은 하루 보내세요! <span>(베프 지민)</span></li>
+                <li>브금 선곡 센스 무슨 일이야 ㅋㅋㅋ <span>(일촌 철수)</span></li>
+                <li>도토리 선물 놓고 갑니다 🌰 <span>(단짝 영희)</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- BGM 버튼 재생/일시정지 토글 (시각 효과용) -->
+  <script>
+    const bgmBtn = document.getElementById('bgmToggle');
+    const bgmIcon = document.getElementById('bgmIcon');
+    bgmBtn.addEventListener('click', () => {
+      const playing = bgmBtn.classList.toggle('playing');
+      bgmIcon.textContent = playing ? '❚❚' : '▶';
+      bgmBtn.setAttribute('aria-pressed', playing);
+    });
+  </script>
+</body>
+</html>
+```
