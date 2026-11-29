@@ -17,22 +17,26 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 12px;
-      font-family: 'Galmuri9', 'Dotum', '돋움', sans-serif;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #333;
-      background-color: #FFCAE4;
-background-image:
-  linear-gradient(to right, rgba(255, 202, 228, 0.22) 1px, transparent 1px),
-  linear-gradient(to bottom, rgba(137, 35, 91, 0.22) 1px, transparent 1px);
-background-size: 16px 16px;
-    }
+    
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px;
+
+    font-family: 'Galmuri9', 'Dotum', sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #250209;
+
+    background-image: url('./background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
 
     /* 외곽 케이스 -> 흰색 점선 -> 내부 2단 카드 */
     .cy-card {
