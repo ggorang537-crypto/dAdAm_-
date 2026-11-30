@@ -255,7 +255,12 @@ background-attachment: fixed;
               <span id="bgmIcon">▶</span>
             </button>
           </div>
-
+<audio id="bgmAudio" loop>
+  <source
+    src="https://raw.githubusercontent.com/ggorang537-crypto/dAdAm_-/4a88c6a18ff7f08a7e9ff1f873af9a351f21a71e/TalkAudio_Y2K_11-30-2026%2014-51-29_1.mp3"
+    type="audio/mpeg"
+  >
+</audio>
           <div class="page">
             <!-- 프로필 정보 표 -->
             <div>
@@ -301,7 +306,7 @@ background-attachment: fixed;
                 <small>일촌평 · 한줄 메모</small>
               </div>
               <ul class="memo-list">
-                <li>들렀다 가요~ 오늘도 좋은 하루 보내세요! <span>(내사랑 유저)</span></li>
+                <li>들렀다 가요~ 오늘도 좋은 하루 보내세요! <span>(내사랑 유저님)</span></li>
 
               </ul>
             </div>
@@ -313,15 +318,36 @@ background-attachment: fixed;
   </main>
 
   <!-- BGM 버튼 재생/일시정지 토글 (시각 효과용) -->
-  <script>
-    const bgmBtn = document.getElementById('bgmToggle');
-    const bgmIcon = document.getElementById('bgmIcon');
-    bgmBtn.addEventListener('click', () => {
-      const playing = bgmBtn.classList.toggle('playing');
-      bgmIcon.textContent = playing ? '❚❚' : '▶';
-      bgmBtn.setAttribute('aria-pressed', playing);
-    });
-  </script>
-</body>
-</html>
+ <script>
+  const bgmBtn = document.getElementById('bgmToggle');
+  const bgmIcon = document.getElementById('bgmIcon');
+  const bgmAudio = document.getElementById('bgmAudio');
+
+  bgmBtn.addEventListener('click', async () => {
+    if (bgmAudio.paused) {
+      try {
+        await bgmAudio.play();
+
+        bgmBtn.classList.add('playing');
+        bgmIcon.textContent = '❚❚';
+        bgmBtn.setAttribute('aria-pressed', 'true');
+
+      } catch (error) {
+        alert('음악을 재생할 수 없습니다. MP3 주소를 확인해 주세요.');
+      }
+    } else {
+      bgmAudio.pause();
+
+      bgmBtn.classList.remove('playing');
+      bgmIcon.textContent = '▶';
+      bgmBtn.setAttribute('aria-pressed', 'false');
+    }
+  });
+
+  bgmAudio.addEventListener('ended', () => {
+    bgmBtn.classList.remove('playing');
+    bgmIcon.textContent = '▶';
+    bgmBtn.setAttribute('aria-pressed', 'false');
+  });
+</script>
 ```
