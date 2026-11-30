@@ -102,19 +102,9 @@ background-attachment: fixed;
     .counter { justify-content: center; color: #666; font-size: 10.5px; }
     .counter .today { color: var(--point); font-weight: bold; }
 
-    
-    .profile-box {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: 1px solid #d4d4d4;
-    padding: 3px;
-    border-radius: 4px;
+    .profile-box { border: 1px solid #d4d4d4; padding: 3px; border-radius: 4px; background: #fafafa; }
+    .profile-box img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
 
-    background-image: url('./profile.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
 
 
     .mood-badge {
@@ -194,16 +184,15 @@ background-attachment: fixed;
             <span>TODAY <span class="today">128</span></span>
             <span>|</span>
             <span>TOTAL <strong>4092</strong></span>
-          </div>
-
-        
+          </div>        
              
-<div class="page">
-    <!-- 프로필 사진 -->
-    <div class="profile-box"></div>
-</div>
-
-              
+          <div class="page">
+            <!-- 프로필 사진 (src에 내 이미지 주소를 넣으세요) -->
+            <div class="profile-box">
+              <img
+                src="https://placehold.co/240x240/e6f2f8/4f8fb8?text=PROFILE"
+                alt="프로필 이미지"
+                onerror="this.src='https://placehold.co/240x240/eeeeee/777777?text=IMAGE'"
               />
             </div>
 
