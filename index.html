@@ -150,7 +150,23 @@ background-attachment: fixed;
       background: #f5f7f9; border: 1px solid #d4d4d4; border-radius: 3px; padding: 1px 6px;
     }
     .tag:hover { border-color: var(--accent); color: var(--accent); }
+  
+    /* 한 줄 메모 위 이미지 */
+.middle-image {
+  margin: 12px 0;
+  padding: 5px;
+  border: 2px solid var(--accent);
+  background: #250209;
+  border-radius: 5px;
+}
 
+.middle-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--accent);
+}
+    
     .memo-box { background: #f8fafc; border: 1px solid #e2e6ea; border-radius: 5px; padding: 8px 10px; }
     .memo-list { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: #444; }
     .memo-list li::before { content: "· "; color: var(--point); font-weight: bold; }
@@ -258,6 +274,11 @@ background-attachment: fixed;
               </dl>
             </div>
 
+            <div class="middle-image">
+  <img src="./profile.png" alt="이미지">
+</div>
+
+<div class="memo-box">
             <!-- 일촌평 / 한줄 메모 -->
             <div class="memo-box">
               <div class="sec-title" style="margin-bottom: 5px;">
